@@ -20,7 +20,7 @@
         }
 
         .container {
-            max-width: 860px;
+            max-width: 920px;
             margin: 20px auto;
             padding: 20px;
             background-color: #fff;
@@ -31,12 +31,54 @@
         h1 {
             text-align: center;
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-size: 24px;
         }
 
         .form-section {
             margin-bottom: 20px;
+        }
+
+        .bulk-input {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            background: #fafafa;
+            margin-bottom: 14px;
+        }
+
+        .bulk-label {
+            display: block;
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        #bulk-data {
+            width: 100%;
+            min-height: 110px;
+            resize: vertical;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 14px;
+            font-family: Consolas, "Courier New", monospace;
+            margin-bottom: 8px;
+            background: #fff;
+        }
+
+        .bulk-tips {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        .bulk-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         table {
@@ -72,12 +114,30 @@
         }
 
         button {
-            padding: 10px 20px;
+            padding: 10px 18px;
             border: none;
             border-radius: 4px;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             transition: background-color 0.2s ease;
+        }
+
+        #fill-btn {
+            background-color: #0ea5e9;
+            color: #fff;
+        }
+
+        #fill-btn:hover {
+            background-color: #0284c7;
+        }
+
+        #sample-btn {
+            background-color: #6b7280;
+            color: #fff;
+        }
+
+        #sample-btn:hover {
+            background-color: #4b5563;
         }
 
         #generate-btn {
@@ -139,6 +199,16 @@
         <h1>数据对比可视化工具</h1>
 
         <div class="form-section">
+            <div class="bulk-input">
+                <label class="bulk-label" for="bulk-data">批量粘贴数据（自动填充）</label>
+                <textarea id="bulk-data" placeholder="每行一组，支持两种格式：&#10;1,10,15&#10;2,12,18&#10;或&#10;10,15&#10;12,18"></textarea>
+                <div class="bulk-tips">支持分隔符：逗号、中文逗号、空格、Tab、分号。两列时会自动把 X 轴填成 1、2、3...</div>
+                <div class="bulk-buttons">
+                    <button id="fill-btn">自动填充</button>
+                    <button id="sample-btn">填入示例</button>
+                </div>
+            </div>
+
             <table id="data-table">
                 <thead>
                     <tr>
@@ -183,12 +253,93 @@
     </div>
 
     <script>
+        const DEFAULT_ROWS = 20;
         let chart = null;
+
+        function createRow(xValue, y1Value, y2Value) {
+            return `<tr><td><input type="text" class="x-value" value="${xValue}"></td><td><input type="text" class="y1-value" value="${y1Value}"></td><td><input type="text" class="y2-value" value="${y2Value}"></td></tr>`;
+        }
+
+        function ensureRows(requiredRows) {
+            const tbody = document.querySelector("#data-table tbody");
+            let currentRows = tbody.querySelectorAll("tr").length;
+            while (currentRows < requiredRows) {
+                const nextIndex = currentRows + 1;
+                tbody.insertAdjacentHTML("beforeend", createRow(nextIndex, "", ""));
+                currentRows += 1;
+            }
+        }
+
+        function parseBulkData(text) {
+            const lines = text
+                .split(/\r?\n/)
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+            const rows = [];
+
+            lines.forEach((line, index) => {
+                const cols = line
+                    .split(/[\t,，;；\s]+/)
+                    .map((item) => item.trim())
+                    .filter((item) => item.length > 0);
+
+                if (cols.length >= 3) {
+                    rows.push({ x: cols[0], y1: cols[1], y2: cols[2] });
+                } else if (cols.length === 2) {
+                    rows.push({ x: String(index + 1), y1: cols[0], y2: cols[1] });
+                }
+            });
+
+            return rows;
+        }
+
+        function fillFromBulkInput() {
+            const textarea = document.getElementById("bulk-data");
+            const parsedRows = parseBulkData(textarea.value);
+
+            if (parsedRows.length === 0) {
+                alert("没有识别到有效数据。请按每行 2 列或 3 列格式粘贴。");
+                return;
+            }
+
+            ensureRows(Math.max(DEFAULT_ROWS, parsedRows.length));
+
+            const xInputs = document.querySelectorAll(".x-value");
+            const y1Inputs = document.querySelectorAll(".y1-value");
+            const y2Inputs = document.querySelectorAll(".y2-value");
+
+            parsedRows.forEach((row, index) => {
+                xInputs[index].value = row.x;
+                y1Inputs[index].value = row.y1;
+                y2Inputs[index].value = row.y2;
+            });
+
+            for (let i = parsedRows.length; i < xInputs.length; i += 1) {
+                xInputs[i].value = "";
+                y1Inputs[i].value = "";
+                y2Inputs[i].value = "";
+            }
+
+            buildChart();
+        }
 
         function buildChart() {
             const xValues = Array.from(document.querySelectorAll(".x-value")).map((input) => input.value.trim());
-            const y1Values = Array.from(document.querySelectorAll(".y1-value")).map((input) => parseFloat(input.value) || 0);
-            const y2Values = Array.from(document.querySelectorAll(".y2-value")).map((input) => parseFloat(input.value) || 0);
+            const y1Values = Array.from(document.querySelectorAll(".y1-value")).map((input) => parseFloat(input.value));
+            const y2Values = Array.from(document.querySelectorAll(".y2-value")).map((input) => parseFloat(input.value));
+
+            const validRows = xValues
+                .map((x, i) => ({ x, y1: y1Values[i], y2: y2Values[i] }))
+                .filter((row) => row.x !== "" && Number.isFinite(row.y1) && Number.isFinite(row.y2));
+
+            if (validRows.length === 0) {
+                if (chart) {
+                    chart.destroy();
+                    chart = null;
+                }
+                return;
+            }
 
             const ctx = document.getElementById("myChart").getContext("2d");
 
@@ -199,11 +350,11 @@
             chart = new Chart(ctx, {
                 type: "line",
                 data: {
-                    labels: xValues,
+                    labels: validRows.map((row) => row.x),
                     datasets: [
                         {
                             label: "数据1",
-                            data: y1Values,
+                            data: validRows.map((row) => row.y1),
                             borderColor: "rgba(52, 152, 219, 1)",
                             backgroundColor: "rgba(52, 152, 219, 0.1)",
                             tension: 0.35,
@@ -211,7 +362,7 @@
                         },
                         {
                             label: "数据2",
-                            data: y2Values,
+                            data: validRows.map((row) => row.y2),
                             borderColor: "rgba(231, 76, 60, 1)",
                             backgroundColor: "rgba(231, 76, 60, 0.1)",
                             tension: 0.35,
@@ -240,12 +391,19 @@
             });
         }
 
+        document.getElementById("fill-btn").addEventListener("click", fillFromBulkInput);
+
+        document.getElementById("sample-btn").addEventListener("click", () => {
+            document.getElementById("bulk-data").value = "2026-03-01,10,15\n2026-03-02,12,18\n2026-03-03,11,14\n2026-03-04,16,20";
+        });
+
         document.getElementById("generate-btn").addEventListener("click", buildChart);
 
         document.getElementById("clear-btn").addEventListener("click", () => {
             document.querySelectorAll("input").forEach((input) => {
                 input.value = "";
             });
+            document.getElementById("bulk-data").value = "";
 
             if (chart) {
                 chart.destroy();
