@@ -200,11 +200,11 @@
 
         <div class="form-section">
             <div class="bulk-input">
-                <label class="bulk-label" for="bulk-data">批量粘贴数据（自动填充）</label>
-                <textarea id="bulk-data" placeholder="每行一组，支持两种格式：&#10;1,10,15&#10;2,12,18&#10;或&#10;10,15&#10;12,18"></textarea>
-                <div class="bulk-tips">支持分隔符：逗号、中文逗号、空格、Tab、分号。两列时会自动把 X 轴填成 1、2、3...</div>
+                <label class="bulk-label" for="bulk-data">自动填充数据1/数据2（按列）</label>
+                <textarea id="bulk-data" placeholder="第1行填数据1（按顺序往下）：10,15,12,18,20&#10;第2行填数据2（按顺序往下）：15,12,18,14,16"></textarea>
+                <div class="bulk-tips">规则：第一行对应数据1，第二行对应数据2；可用逗号、空格、Tab、分号分隔。不足20个按实际数量填充。X轴请手动填写。</div>
                 <div class="bulk-buttons">
-                    <button id="fill-btn">自动填充</button>
+                    <button id="fill-btn">按列自动填充</button>
                     <button id="sample-btn">填入示例</button>
                 </div>
             </div>
@@ -253,72 +253,36 @@
     </div>
 
     <script>
-        const DEFAULT_ROWS = 20;
         let chart = null;
 
-        function createRow(xValue, y1Value, y2Value) {
-            return `<tr><td><input type="text" class="x-value" value="${xValue}"></td><td><input type="text" class="y1-value" value="${y1Value}"></td><td><input type="text" class="y2-value" value="${y2Value}"></td></tr>`;
-        }
-
-        function ensureRows(requiredRows) {
-            const tbody = document.querySelector("#data-table tbody");
-            let currentRows = tbody.querySelectorAll("tr").length;
-            while (currentRows < requiredRows) {
-                const nextIndex = currentRows + 1;
-                tbody.insertAdjacentHTML("beforeend", createRow(nextIndex, "", ""));
-                currentRows += 1;
-            }
-        }
-
-        function parseBulkData(text) {
-            const lines = text
-                .split(/\r?\n/)
-                .map((line) => line.trim())
-                .filter((line) => line.length > 0);
-
-            const rows = [];
-
-            lines.forEach((line, index) => {
-                const cols = line
-                    .split(/[\t,，;；\s]+/)
-                    .map((item) => item.trim())
-                    .filter((item) => item.length > 0);
-
-                if (cols.length >= 3) {
-                    rows.push({ x: cols[0], y1: cols[1], y2: cols[2] });
-                } else if (cols.length === 2) {
-                    rows.push({ x: String(index + 1), y1: cols[0], y2: cols[1] });
-                }
-            });
-
-            return rows;
+        function splitValues(line) {
+            return line
+                .split(/[\t,，;；\s]+/)
+                .map((item) => item.trim())
+                .filter((item) => item.length > 0);
         }
 
         function fillFromBulkInput() {
             const textarea = document.getElementById("bulk-data");
-            const parsedRows = parseBulkData(textarea.value);
+            const lines = textarea.value
+                .split(/\r?\n/)
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
 
-            if (parsedRows.length === 0) {
-                alert("没有识别到有效数据。请按每行 2 列或 3 列格式粘贴。");
+            const y1Values = splitValues(lines[0] || "");
+            const y2Values = splitValues(lines[1] || "");
+
+            if (y1Values.length === 0 && y2Values.length === 0) {
+                alert("没有识别到有效数据，请按两行格式填写。\n第1行：数据1\n第2行：数据2");
                 return;
             }
 
-            ensureRows(Math.max(DEFAULT_ROWS, parsedRows.length));
-
-            const xInputs = document.querySelectorAll(".x-value");
             const y1Inputs = document.querySelectorAll(".y1-value");
             const y2Inputs = document.querySelectorAll(".y2-value");
 
-            parsedRows.forEach((row, index) => {
-                xInputs[index].value = row.x;
-                y1Inputs[index].value = row.y1;
-                y2Inputs[index].value = row.y2;
-            });
-
-            for (let i = parsedRows.length; i < xInputs.length; i += 1) {
-                xInputs[i].value = "";
-                y1Inputs[i].value = "";
-                y2Inputs[i].value = "";
+            for (let i = 0; i < y1Inputs.length; i += 1) {
+                y1Inputs[i].value = i < y1Values.length ? y1Values[i] : "";
+                y2Inputs[i].value = i < y2Values.length ? y2Values[i] : "";
             }
 
             buildChart();
@@ -394,7 +358,7 @@
         document.getElementById("fill-btn").addEventListener("click", fillFromBulkInput);
 
         document.getElementById("sample-btn").addEventListener("click", () => {
-            document.getElementById("bulk-data").value = "2026-03-01,10,15\n2026-03-02,12,18\n2026-03-03,11,14\n2026-03-04,16,20";
+            document.getElementById("bulk-data").value = "10,15,12,18,20,17\n15,12,18,14,16,19";
         });
 
         document.getElementById("generate-btn").addEventListener("click", buildChart);
