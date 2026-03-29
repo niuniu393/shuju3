@@ -201,8 +201,8 @@
         <div class="form-section">
             <div class="bulk-input">
                 <label class="bulk-label" for="bulk-data">自动填充数据1/数据2（按列）</label>
-                <textarea id="bulk-data" placeholder="第1行填数据1（按顺序往下）：10,15,12,18,20&#10;第2行填数据2（按顺序往下）：15,12,18,14,16"></textarea>
-                <div class="bulk-tips">规则：第一行对应数据1，第二行对应数据2；可用逗号、空格、Tab、分号分隔。不足20个按实际数量填充。X轴请手动填写。</div>
+                <textarea id="bulk-data" placeholder="第1行（数据1）：10,15,12,18,20&#10;第2行开始（数据2，可多行）：15,12,18,14,16"></textarea>
+                <div class="bulk-tips">规则：第1行是数据1；从第2行开始全部算数据2（可多行）。支持逗号、中文逗号、顿号、空格、Tab、分号。不足20个按实际数量填充。X轴请手动填写。</div>
                 <div class="bulk-buttons">
                     <button id="fill-btn">按列自动填充</button>
                     <button id="sample-btn">填入示例</button>
@@ -255,25 +255,35 @@
     <script>
         let chart = null;
 
-        function splitValues(line) {
-            return line
-                .split(/[\t,，;；\s]+/)
+        function splitValues(text) {
+            const matches = text.match(/-?\d+(?:\.\d+)?/g);
+            if (matches && matches.length > 0) {
+                return matches;
+            }
+            return text
+                .split(/[\t,，、;；\s]+/)
                 .map((item) => item.trim())
                 .filter((item) => item.length > 0);
         }
 
         function fillFromBulkInput() {
             const textarea = document.getElementById("bulk-data");
-            const lines = textarea.value
-                .split(/\r?\n/)
-                .map((line) => line.trim())
-                .filter((line) => line.length > 0);
+            const rawText = textarea.value.replace(/\r/g, "");
+            const firstBreak = rawText.indexOf("\n");
 
-            const y1Values = splitValues(lines[0] || "");
-            const y2Values = splitValues(lines[1] || "");
+            if (firstBreak === -1) {
+                alert("请至少输入两行：\n第1行为数据1\n第2行开始为数据2");
+                return;
+            }
+
+            const y1Raw = rawText.slice(0, firstBreak).trim();
+            const y2Raw = rawText.slice(firstBreak + 1).trim();
+
+            const y1Values = splitValues(y1Raw);
+            const y2Values = splitValues(y2Raw);
 
             if (y1Values.length === 0 && y2Values.length === 0) {
-                alert("没有识别到有效数据，请按两行格式填写。\n第1行：数据1\n第2行：数据2");
+                alert("没有识别到有效数据，请重新粘贴。\n第1行：数据1\n第2行开始：数据2");
                 return;
             }
 
@@ -379,3 +389,4 @@
     </script>
 </body>
 </html>
+
