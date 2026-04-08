@@ -200,9 +200,9 @@
 
         <div class="form-section">
             <div class="bulk-input">
-                <label class="bulk-label" for="bulk-data">自动填充数据1/数据2（按列）</label>
-                <textarea id="bulk-data" placeholder="第1行（数据1）：10,15,12,18,20&#10;第2行开始（数据2，可多行）：15,12,18,14,16"></textarea>
-                <div class="bulk-tips">规则：第1行是数据1；从第2行开始全部算数据2（可多行）。支持逗号、中文逗号、顿号、空格、Tab、分号。不足20个按实际数量填充。X轴请手动填写。</div>
+                <label class="bulk-label" for="bulk-data">自动填充数据1/数据2/数据3（按列）</label>
+                <textarea id="bulk-data" placeholder="第1行（数据1）：10,15,12,18,20&#10;第2行（数据2）：15,12,18,14,16&#10;第3行开始（数据3，可多行）：13,14,16,15,17"></textarea>
+                <div class="bulk-tips">规则：第1行是数据1；第2行是数据2；从第3行开始全部算数据3（可多行）。支持逗号、中文逗号、顿号、空格、Tab、分号。不足20个按实际数量填充。X轴请手动填写。</div>
                 <div class="bulk-buttons">
                     <button id="fill-btn">按列自动填充</button>
                     <button id="sample-btn">填入示例</button>
@@ -215,29 +215,30 @@
                         <th>X轴（日期/序号）</th>
                         <th>数据1</th>
                         <th>数据2</th>
+                        <th>数据3</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td><input type="text" class="x-value" value="1"></td><td><input type="text" class="y1-value" value="10"></td><td><input type="text" class="y2-value" value="15"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="2"></td><td><input type="text" class="y1-value" value="15"></td><td><input type="text" class="y2-value" value="12"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="3"></td><td><input type="text" class="y1-value" value="12"></td><td><input type="text" class="y2-value" value="18"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="4"></td><td><input type="text" class="y1-value" value="18"></td><td><input type="text" class="y2-value" value="14"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="5"></td><td><input type="text" class="y1-value" value="20"></td><td><input type="text" class="y2-value" value="16"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="6"></td><td><input type="text" class="y1-value" value="17"></td><td><input type="text" class="y2-value" value="19"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="7"></td><td><input type="text" class="y1-value" value="14"></td><td><input type="text" class="y2-value" value="13"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="8"></td><td><input type="text" class="y1-value" value="19"></td><td><input type="text" class="y2-value" value="17"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="9"></td><td><input type="text" class="y1-value" value="16"></td><td><input type="text" class="y2-value" value="15"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="10"></td><td><input type="text" class="y1-value" value="22"></td><td><input type="text" class="y2-value" value="18"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="11"></td><td><input type="text" class="y1-value" value="21"></td><td><input type="text" class="y2-value" value="16"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="12"></td><td><input type="text" class="y1-value" value="18"></td><td><input type="text" class="y2-value" value="20"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="13"></td><td><input type="text" class="y1-value" value="15"></td><td><input type="text" class="y2-value" value="17"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="14"></td><td><input type="text" class="y1-value" value="23"></td><td><input type="text" class="y2-value" value="19"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="15"></td><td><input type="text" class="y1-value" value="20"></td><td><input type="text" class="y2-value" value="16"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="16"></td><td><input type="text" class="y1-value" value="17"></td><td><input type="text" class="y2-value" value="18"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="17"></td><td><input type="text" class="y1-value" value="24"></td><td><input type="text" class="y2-value" value="21"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="18"></td><td><input type="text" class="y1-value" value="22"></td><td><input type="text" class="y2-value" value="19"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="19"></td><td><input type="text" class="y1-value" value="19"></td><td><input type="text" class="y2-value" value="17"></td></tr>
-                    <tr><td><input type="text" class="x-value" value="20"></td><td><input type="text" class="y1-value" value="25"></td><td><input type="text" class="y2-value" value="22"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="1"></td><td><input type="text" class="y1-value" value="10"></td><td><input type="text" class="y2-value" value="15"></td><td><input type="text" class="y3-value" value="13"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="2"></td><td><input type="text" class="y1-value" value="15"></td><td><input type="text" class="y2-value" value="12"></td><td><input type="text" class="y3-value" value="14"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="3"></td><td><input type="text" class="y1-value" value="12"></td><td><input type="text" class="y2-value" value="18"></td><td><input type="text" class="y3-value" value="16"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="4"></td><td><input type="text" class="y1-value" value="18"></td><td><input type="text" class="y2-value" value="14"></td><td><input type="text" class="y3-value" value="15"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="5"></td><td><input type="text" class="y1-value" value="20"></td><td><input type="text" class="y2-value" value="16"></td><td><input type="text" class="y3-value" value="17"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="6"></td><td><input type="text" class="y1-value" value="17"></td><td><input type="text" class="y2-value" value="19"></td><td><input type="text" class="y3-value" value="18"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="7"></td><td><input type="text" class="y1-value" value="14"></td><td><input type="text" class="y2-value" value="13"></td><td><input type="text" class="y3-value" value="14"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="8"></td><td><input type="text" class="y1-value" value="19"></td><td><input type="text" class="y2-value" value="17"></td><td><input type="text" class="y3-value" value="19"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="9"></td><td><input type="text" class="y1-value" value="16"></td><td><input type="text" class="y2-value" value="15"></td><td><input type="text" class="y3-value" value="16"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="10"></td><td><input type="text" class="y1-value" value="22"></td><td><input type="text" class="y2-value" value="18"></td><td><input type="text" class="y3-value" value="20"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="11"></td><td><input type="text" class="y1-value" value="21"></td><td><input type="text" class="y2-value" value="16"></td><td><input type="text" class="y3-value" value="18"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="12"></td><td><input type="text" class="y1-value" value="18"></td><td><input type="text" class="y2-value" value="20"></td><td><input type="text" class="y3-value" value="21"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="13"></td><td><input type="text" class="y1-value" value="15"></td><td><input type="text" class="y2-value" value="17"></td><td><input type="text" class="y3-value" value="17"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="14"></td><td><input type="text" class="y1-value" value="23"></td><td><input type="text" class="y2-value" value="19"></td><td><input type="text" class="y3-value" value="22"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="15"></td><td><input type="text" class="y1-value" value="20"></td><td><input type="text" class="y2-value" value="16"></td><td><input type="text" class="y3-value" value="19"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="16"></td><td><input type="text" class="y1-value" value="17"></td><td><input type="text" class="y2-value" value="18"></td><td><input type="text" class="y3-value" value="20"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="17"></td><td><input type="text" class="y1-value" value="24"></td><td><input type="text" class="y2-value" value="21"></td><td><input type="text" class="y3-value" value="23"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="18"></td><td><input type="text" class="y1-value" value="22"></td><td><input type="text" class="y2-value" value="19"></td><td><input type="text" class="y3-value" value="21"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="19"></td><td><input type="text" class="y1-value" value="19"></td><td><input type="text" class="y2-value" value="17"></td><td><input type="text" class="y3-value" value="18"></td></tr>
+                    <tr><td><input type="text" class="x-value" value="20"></td><td><input type="text" class="y1-value" value="25"></td><td><input type="text" class="y2-value" value="22"></td><td><input type="text" class="y3-value" value="24"></td></tr>
                 </tbody>
             </table>
 
@@ -269,30 +270,33 @@
         function fillFromBulkInput() {
             const textarea = document.getElementById("bulk-data");
             const rawText = textarea.value.replace(/\r/g, "");
-            const firstBreak = rawText.indexOf("\n");
+            const lines = rawText
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
 
-            if (firstBreak === -1) {
-                alert("请至少输入两行：\n第1行为数据1\n第2行开始为数据2");
+            if (lines.length < 3) {
+                alert("请至少输入三行：\n第1行为数据1\n第2行为数据2\n第3行开始为数据3");
                 return;
             }
 
-            const y1Raw = rawText.slice(0, firstBreak).trim();
-            const y2Raw = rawText.slice(firstBreak + 1).trim();
+            const y1Values = splitValues(lines[0]);
+            const y2Values = splitValues(lines[1]);
+            const y3Values = splitValues(lines.slice(2).join("\n"));
 
-            const y1Values = splitValues(y1Raw);
-            const y2Values = splitValues(y2Raw);
-
-            if (y1Values.length === 0 && y2Values.length === 0) {
-                alert("没有识别到有效数据，请重新粘贴。\n第1行：数据1\n第2行开始：数据2");
+            if (y1Values.length === 0 && y2Values.length === 0 && y3Values.length === 0) {
+                alert("没有识别到有效数据，请重新粘贴。\n第1行：数据1\n第2行：数据2\n第3行开始：数据3");
                 return;
             }
 
             const y1Inputs = document.querySelectorAll(".y1-value");
             const y2Inputs = document.querySelectorAll(".y2-value");
+            const y3Inputs = document.querySelectorAll(".y3-value");
 
             for (let i = 0; i < y1Inputs.length; i += 1) {
                 y1Inputs[i].value = i < y1Values.length ? y1Values[i] : "";
                 y2Inputs[i].value = i < y2Values.length ? y2Values[i] : "";
+                y3Inputs[i].value = i < y3Values.length ? y3Values[i] : "";
             }
 
             buildChart();
@@ -302,10 +306,11 @@
             const xValues = Array.from(document.querySelectorAll(".x-value")).map((input) => input.value.trim());
             const y1Values = Array.from(document.querySelectorAll(".y1-value")).map((input) => parseFloat(input.value));
             const y2Values = Array.from(document.querySelectorAll(".y2-value")).map((input) => parseFloat(input.value));
+            const y3Values = Array.from(document.querySelectorAll(".y3-value")).map((input) => parseFloat(input.value));
 
             const validRows = xValues
-                .map((x, i) => ({ x, y1: y1Values[i], y2: y2Values[i] }))
-                .filter((row) => row.x !== "" && Number.isFinite(row.y1) && Number.isFinite(row.y2));
+                .map((x, i) => ({ x, y1: y1Values[i], y2: y2Values[i], y3: y3Values[i] }))
+                .filter((row) => row.x !== "" && Number.isFinite(row.y1) && Number.isFinite(row.y2) && Number.isFinite(row.y3));
 
             if (validRows.length === 0) {
                 if (chart) {
@@ -341,6 +346,14 @@
                             backgroundColor: "rgba(231, 76, 60, 0.1)",
                             tension: 0.35,
                             fill: true
+                        },
+                        {
+                            label: "数据3",
+                            data: validRows.map((row) => row.y3),
+                            borderColor: "rgba(46, 204, 113, 1)",
+                            backgroundColor: "rgba(46, 204, 113, 0.1)",
+                            tension: 0.35,
+                            fill: true
                         }
                     ]
                 },
@@ -353,7 +366,7 @@
                         },
                         title: {
                             display: true,
-                            text: "数据对比曲线图"
+                            text: "三组数据对比曲线图"
                         }
                     },
                     scales: {
@@ -368,7 +381,7 @@
         document.getElementById("fill-btn").addEventListener("click", fillFromBulkInput);
 
         document.getElementById("sample-btn").addEventListener("click", () => {
-            document.getElementById("bulk-data").value = "10,15,12,18,20,17\n15,12,18,14,16,19";
+            document.getElementById("bulk-data").value = "10,15,12,18,20,17\n15,12,18,14,16,19\n13,14,16,15,17,18";
         });
 
         document.getElementById("generate-btn").addEventListener("click", buildChart);
